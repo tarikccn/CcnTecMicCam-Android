@@ -1,0 +1,29 @@
+:root {
+  --bg: #030508;
+  --surface: #0c1017;
+  --border: #1e2633;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --danger: #dc2626;
+  --text: #f5f7fa;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
