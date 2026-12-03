@@ -1,75 +1,49 @@
-# React + TypeScript + Vite
+# CcnTecMic&Cam (Android)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Telefonun mikrofonunu (ve isteğe bağlı kamerasını) yerel ağ (Wi-Fi) veya USB üzerinden **CcnTecMic&Cam Windows** masaüstü uygulamasına gerçek zamanlı aktaran Android istemcisidir.
 
-Currently, two official plugins are available:
+> **Windows Karşı Taraf:** Masaüstü sunucu, sanal kamera (`softcam.dll`) ve kurulum (`.exe`) bileşenleri için **CcnTecMicCam-Windows** reposuna bakın.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Özellikler
 
-## React Compiler
+* **Gerçek Zamanlı Ses Aktarımı:** Web Audio API ve `AudioWorklet` (`pcm-processor.js`) üzerinden düşük gecikmeli PCM ses akışı
+* **Kamera Aktarımı:** Ön/arka kamera seçimi, çözünürlük (`360p` – `1080p`), FPS (`24` / `30` / `60`) ve görüntü döndürme seçenekleri
+* **Bağlantı Modları:** Wi-Fi (LAN) ve USB bağlantısı desteği, ses kalitesi profilleri ve anlık sessize alma (`Mute`)
+* **Açık Kaynak ve Şeffaf:** Tüm kaynak kod incelemeye ve kendi derlemenizi almaya açıktır
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Hızlı Kurulum (Kod Derlemeden — Hazır APK)
 
-## Expanding the ESLint configuration
+Kodla uğraşmadan doğrudan telefona kurmak için:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Sağdaki veya üstteki **Releases** bölümüne gidin ve en güncel sürümdeki **`.apk`** dosyasını indirin.
+2. Android cihazınızda indirilen `.apk` dosyasına dokunun.
+3. İlk kurulumda cihazınız **Bilinmeyen kaynaklardan yükleme** izni isterse tarayıcı veya Dosyalar uygulaması için bu izni verip kurulumu tamamlayın.
+4. Uygulamayı açın; **Mikrofon**, **Kamera** ve **Bildirim** izinlerini onaylayın.
+5. Bilgisayarda **CcnTecMic&Cam** masaüstü uygulamasını başlatın, görünen IP ve port bilgisini girip **Bağlan ve Başlat** deyin.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+> **Not:** APK dosyası ticari bir mağaza sertifikasıyla imzalanmamışsa Android güvenlik uyarısı gösterebilir; proje açık kaynaklı olduğu için tüm kaynak kod bu repoda incelenebilir.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Kaynak Koddan Derleme
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Geliştirmek veya kodu bizzat inceleyip kendi APK'nızı üretmek için:
 
-```
+### Gereksinimler
+* Node.js (LTS) ve npm
+* JDK ve Android Studio (Android SDK + Build Tools)
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Adımlar
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# 1. Repoyu klonlayın
+git clone [https://github.com/tarikccn/CcnTecMicCam-Android.git](https://github.com/tarikccn/CcnTecMicCam-Android.git)
+cd CcnTecMicCam-Android
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 2. Bağımlılıkları yükleyin
+npm install
 
-```
+# 3. Web arayüzünü derleyin ve Capacitor Android projesini güncelleyin
+npm run build
+npx cap sync android
+
+# 4. Android Studio ile açıp APK üretin veya doğrudan cihaza kurun
+npx cap open android
