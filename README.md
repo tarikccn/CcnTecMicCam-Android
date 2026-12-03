@@ -31,6 +31,12 @@ Geliştirmek veya kodu bizzat inceleyip kendi APK'nızı üretmek için:
 * Node.js (LTS) ve npm
 * JDK ve Android Studio (Android SDK + Build Tools)
 
+## Ekran Görüntüleri
+
+| Bağlantı Ekranı | Aktarım Ekranı |
+| :---: | :---: |
+| ![Bağlantı Ekranı](assets/android-home.png) | ![Aktarım Ekranı](assets/android-streaming.png) |
+
 ### Adımlar
 
 ```bash
